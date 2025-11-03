@@ -1,0 +1,131 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0066ff, #00c6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #fff;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  overflow: hidden;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.welcome-box {
+  background: linear-gradient(135deg, #007bff, #00b8ff);
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+}
+
+.welcome-box h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.welcome-box span {
+  font-weight: 700;
+  color: #fff;
+}
+
+.welcome-box p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.form-container {
+  padding: 25px;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: slideIn 0.5s ease forwards;
+}
+
+.form {
+  display: none;
+}
+.hidden{
+    display: block;
+}
+.form h2 {
+  text-align: center;
+  color: #333;
+  font-size: 22px;
+}
+
+.form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  margin-inline: auto;
+  display: block;
+  line-height: ;
+}
+
+.form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 3px rgba(0,123,255,0.3);
+}
+
+.form button {
+  background: linear-gradient(135deg, #007bff, #00b8ff);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.form button:hover {
+  background: linear-gradient(135deg, #005dcc, #00aaff);
+}
+
+.switch {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+.switch span {
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes slideIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Mobile responsive */
+@media (max-width: 450px) {
+  .welcome-box h1 { font-size: 20px; }
+  .form h2 { font-size: 20px; }
+}

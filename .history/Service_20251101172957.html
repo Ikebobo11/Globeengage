@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Service.css">
+  <title>9 Packages with Payment</title>
+</head>
+<body>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <h2>TikTok Packages</h2>
+    <div class="packages">
+      <div class="package" data-name="TikTok Package 1" data-price="3000">
+        <h3>Package 1</h3>
+        <p>Basic TikTok promo for artists or brands.</p>
+        <div class="price">₦3,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="TikTok Package 2" data-price="7000">
+        <h3>Package 2</h3>
+        <p>Get 10k+ views from active TikTok users.</p>
+        <div class="price">₦7,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="TikTok Package 3" data-price="15000">
+        <h3>Package 3</h3>
+        <p>Premium influencer sound promo on TikTok.</p>
+        <div class="price">₦15,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <h2>Instagram Packages</h2>
+    <div class="packages">
+      <div class="package" data-name="Instagram Package 1" data-price="5000">
+        <h3>Package 1</h3>
+        <p>Boost your profile with likes and followers.</p>
+        <div class="price">₦5,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="Instagram Package 2" data-price="10000">
+        <h3>Package 2</h3>
+        <p>Targeted engagement for posts and reels.</p>
+        <div class="price">₦10,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="Instagram Package 3" data-price="20000">
+        <h3>Package 3</h3>
+        <p>Full Instagram promo with story mentions.</p>
+        <div class="price">₦20,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div id="you" class="section">
+    <h2>TikTok Sound Use Packages (By model based Tiktok micro-Influencers) </h2>
+    <div class="packages">
+      <div class="package" data-name="YouTube Package 1" data-price="6000">
+        <h3>Package 1</h3>
+        <p>Get 25 Real Nigerian TikTok micro-influencers with active accounts to use your sound.</p>
+         <p>Helps build strong mo</p>   
+        <div class="price">₦23,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="YouTube Package 2" data-price="12000">
+        <h3>Package 2</h3>
+        <p>Boost watch hours and audience retention.</p>
+        <div class="price">₦46,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+      <div class="package" data-name="YouTube Package 3" data-price="25000">
+        <h3>Package 3</h3>
+        <p>Premium YouTube promotion across social media.</p>
+        <div class="price">₦92,000</div>
+        <button class="btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP FORM -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h3 id="popupTitle">Buy Package</h3>
+      <p id="popupPrice"></p>
+      <form id="paymentForm">
+        <label>Enter your promotion link:</label>
+        <input type="url" id="userLink" placeholder="https://tiktok.com/@yourname/video/..." required>
+        <button type="submit" class="submitBtn">Continue to Pay</button>
+      </form>
+      <button class="closeBtn" id="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="Service.js"></script>
+</body>
+</html>
