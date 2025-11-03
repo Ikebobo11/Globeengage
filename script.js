@@ -64,21 +64,71 @@ boxshow.addEventListener("click",showlog)
 
 // log in super base
 // LOGIN FUNCTION
-document.querySelector("#loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
+// document.querySelector("#loginForm").addEventListener("submit", async (e) => {
+//   e.preventDefault();
 
-  const email = document.querySelector("#loginEmail").value;
-  const password = document.querySelector("#loginPassword").value;
+//   const email = document.querySelector("#loginEmail").value;
+//   const password = document.querySelector("#loginPassword").value;
+
+//   const { data, error } = await supabase.auth.signInWithPassword({
+//     email,
+//     password,
+//   });
+
+//   if (error) {
+//     alert("Login Error: " + error.message);
+//   } else {
+//     alert("Login successful!");
+//     window.location.href = "home.html"; // redirect
+//   }
+// });
+
+document.querySelector("#loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  let email = document.querySelector("#loginEmail").value;
+  let password = document.querySelector("#loginPassword").value;
 
   const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
+    email: email,
+    password: password,
   });
 
   if (error) {
-    alert("Login Error: " + error.message);
+    // 🚫 Show a friendly message when the password or email is wrong
+    if (error.message.includes("Invalid login credentials")) {
+      alert("Wrong email or password. Please try again.");
+    } else {
+      alert("Login failed: " + error.message);
+    }
   } else {
-    alert("Login successful!");
-    window.location.href = "home.html"; // redirect
+    alert("✅ Login successful!");
+    console.log(data);
+    // 🌈 Move the user to the dashboard
+    window.location.href = "home.html"; // change this to your page
+  }
+});
+
+// forgoteen password
+// 🧩 Handle "Forgot Password"
+document.querySelector("#forgotPassword").addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  let email = prompt("Enter your email address to reset your password:");
+
+  if (!email) {
+    alert("Please enter your email address.");
+    return;
+  }
+
+  // 💫 Ask Supabase to send a reset link to that email
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://yourwebsite.com/reset.html", // 👈🏽 change this to your own reset page
+  });
+
+  if (error) {
+    alert("❌ Error: " + error.message);
+  } else {
+    alert("✅ A password reset link has been sent to your email. Check your inbox!");
   }
 });
